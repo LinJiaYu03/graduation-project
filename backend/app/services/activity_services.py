@@ -34,7 +34,7 @@ from app.schemas.activity import (
     serialize_registration,
     serialize_user_dto,
 )
-from app.services import tag_services
+from app.services import activity_type_services, tag_services
 from app.utils.time_util import dt_to_millis
 
 
@@ -187,6 +187,9 @@ def create_activity(
     activity.description = request.description
     activity.location = request.location
     activity.club_id = request.clubId
+    activity.type_id = activity_type_services.resolve_activity_type_id(
+        db, request.typeId
+    )
     activity.notice = request.notice
     activity.registration_start_time = request.registrationStartTime
     activity.registration_end_time = request.registrationEndTime
@@ -246,6 +249,10 @@ def update_activity(
         activity.description = request.description
     if request.tagIds is not None:
         tag_services.set_activity_tags(db, activity.id, request.tagIds)
+    if request.typeId is not None:
+        activity.type_id = activity_type_services.resolve_activity_type_id(
+            db, request.typeId
+        )
     if request.location is not None:
         activity.location = request.location
     if request.notice is not None:

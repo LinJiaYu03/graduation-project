@@ -63,6 +63,7 @@ class ActivityCreateRequest(BaseModel):
     name: Optional[str] = None
     description: Optional[str] = None
     tagIds: Optional[list[int]] = None
+    typeId: Optional[int] = None
     location: Optional[str] = None
     clubId: Optional[int] = None
     notice: Optional[str] = None
@@ -82,6 +83,7 @@ class ActivityUpdateRequest(BaseModel):
     name: Optional[str] = None
     description: Optional[str] = None
     tagIds: Optional[list[int]] = None
+    typeId: Optional[int] = None
     location: Optional[str] = None
     notice: Optional[str] = None
     registrationStartTime: DateTime = None
@@ -163,6 +165,7 @@ def serialize_activity(
         "imageUrls": a.image_urls,
         "name": a.name,
         "clubId": a.club_id,
+        "typeId": a.type_id,
         "description": a.description,
         "location": a.location,
         "notice": a.notice,
@@ -203,6 +206,7 @@ def serialize_activity_dto(
         "imageUrls": split_urls(a.image_urls) if image_list else None,
         "name": a.name,
         "clubId": a.club_id,
+        "typeId": a.type_id,
         "description": a.description,
         "location": a.location,
         "notice": a.notice,

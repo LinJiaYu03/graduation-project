@@ -9,6 +9,7 @@ class Activity(Base):
     image_urls = Column(Text)
     name = Column(String(200), nullable=False)
     club_id = Column(BigInteger, nullable=False)
+    type_id = Column(BigInteger)
     description = Column(Text)
     location = Column(String(200))
     notice = Column(Text)

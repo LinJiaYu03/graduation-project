@@ -45,6 +45,8 @@ class Perm:
 
     TAG_MANAGE = "tag:manage"
 
+    ACTIVITY_TYPE_MANAGE = "activity:type:manage"
+
     ORG_MANAGE = "organization:manage"
 
     RBAC_MANAGE = "rbac:manage"
