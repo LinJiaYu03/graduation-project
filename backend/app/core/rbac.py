@@ -43,6 +43,8 @@ class Perm:
     REGISTRATION_VIEW = "registration:view"
     REGISTRATION_REVIEW = "registration:review"
 
+    TAG_MANAGE = "tag:manage"
+
     RBAC_MANAGE = "rbac:manage"
 
 

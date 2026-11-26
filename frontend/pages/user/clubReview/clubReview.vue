@@ -25,7 +25,9 @@
 				<view class="activity-content">
 					<view class="activity-header">
 						<text class="activity-title">{{ item.name }}</text>
-						<view class="activity-type">{{ item.activityType }}</view>
+						<view class="activity-tags">
+							<text v-for="tag in (item.tags || [])" :key="tag.id" class="activity-tag">{{ tag.name }}</text>
+						</view>
 					</view>
 					
 					<view class="activity-time">
@@ -199,14 +201,22 @@
 					text-overflow: ellipsis;
 				}
 
-				.activity-type {
+				.activity-tags {
 					flex-shrink: 0;
-					padding: 6rpx 20rpx;
-					background: $brand-primary-soft;
-					color: $brand-primary-ink;
-					font-size: 22rpx;
-					border-radius: $radius-pill;
-					font-weight: 500;
+					max-width: 40%;
+					display: flex;
+					flex-wrap: wrap;
+					justify-content: flex-end;
+					gap: 8rpx;
+
+					.activity-tag {
+						padding: 6rpx 20rpx;
+						background: $brand-primary-soft;
+						color: $brand-primary-ink;
+						font-size: 22rpx;
+						border-radius: $radius-pill;
+						font-weight: 500;
+					}
 				}
 			}
 

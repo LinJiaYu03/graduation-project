@@ -21,9 +21,7 @@
 	})
 
 	const filterListData = {
-		status: ['全部', '审核中', '等待中', '报名中', '进行中', '已结束'],
-		category: ['全部', '思想成长', '实践实习', '公益志愿', '创业创新', '文化艺体','电影鉴赏'],
-		level: ['全部', '校级', '院级', '班级']
+		status: ['全部', '审核中', '等待中', '报名中', '进行中', '已结束']
 	}
 
 	const filterList = computed(() => filterListData[props.type])

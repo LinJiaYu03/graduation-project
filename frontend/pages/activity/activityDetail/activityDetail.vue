@@ -92,16 +92,12 @@
 						<view class="info_item">
 							<view class="info_label">
 								<uni-icons type="flag" size="16" color="#A39B90"></uni-icons>
-								<text>活动级别</text>
+								<text>活动标签</text>
 							</view>
-							<view class="info_value">{{ activityInfo?.activityLevel }}</view>
-						</view>
-						<view class="info_item">
-							<view class="info_label">
-								<uni-icons type="bars" size="16" color="#A39B90"></uni-icons>
-								<text>活动类型</text>
+							<view class="info_value info_tags">
+								<text v-for="tag in (activityInfo?.tags || [])" :key="tag.id" class="info_tag">{{ tag.name }}</text>
+								<text v-if="!activityInfo?.tags?.length" class="info_tag_empty">暂无</text>
 							</view>
-							<view class="info_value">{{ activityInfo?.activityType }}</view>
 						</view>
 						<view class="info_item">
 							<view class="info_label">
@@ -550,6 +546,28 @@
 
 						&.rating {
 							color: $brand-primary-ink;
+						}
+
+						&.info_tags {
+							display: flex;
+							flex-wrap: wrap;
+							justify-content: flex-end;
+							gap: 8rpx;
+						}
+
+						.info_tag {
+							padding: 4rpx 14rpx;
+							background: $brand-primary-soft;
+							color: $brand-primary-ink;
+							font-size: 22rpx;
+							border-radius: $radius-pill;
+							font-weight: 500;
+							text-align: left;
+						}
+
+						.info_tag_empty {
+							color: $text-tertiary;
+							font-weight: 400;
 						}
 
 						&--time {

@@ -62,7 +62,7 @@ def derive_activity_status(activity, now: datetime) -> str:
 class ActivityCreateRequest(BaseModel):
     name: Optional[str] = None
     description: Optional[str] = None
-    activityType: Optional[str] = None
+    tagIds: Optional[list[int]] = None
     location: Optional[str] = None
     clubId: Optional[int] = None
     notice: Optional[str] = None
@@ -81,7 +81,7 @@ class ActivityUpdateRequest(BaseModel):
     activityId: Optional[int] = None
     name: Optional[str] = None
     description: Optional[str] = None
-    activityType: Optional[str] = None
+    tagIds: Optional[list[int]] = None
     location: Optional[str] = None
     notice: Optional[str] = None
     registrationStartTime: DateTime = None
@@ -106,8 +106,6 @@ class ActivityReviewRequest(BaseModel):
 class ActivitySearchRequest(BaseModel):
     keyword: Optional[str] = None
     status: Optional[str] = None
-    category: Optional[str] = None
-    level: Optional[str] = None
     currentPage: Optional[int] = None
     pageSize: Optional[int] = None
 
@@ -154,7 +152,7 @@ def split_urls(raw) -> list[str]:
 
 
 def serialize_activity(
-    a, current_participants: int = 0, now: datetime | None = None
+    a, current_participants: int = 0, now: datetime | None = None, tag_map=None
 ) -> dict | None:
     """对齐 Jackson 序列化 Activity 实体（camelCase，imageUrls 为逗号字符串，时间为 ISO 字符串）"""
     if a is None:
@@ -177,8 +175,7 @@ def serialize_activity(
         "maxParticipants": a.max_participants,
         "currentParticipants": current_participants,
         "needAudit": a.need_audit,
-        "activityType": a.activity_type,
-        "activityLevel": a.activity_level,
+        "tags": (tag_map or {}).get(a.id, []),
         "status": derive_activity_status(a, now),
         "score": number(a.score),
         "auditStatus": a.audit_status,
@@ -195,6 +192,7 @@ def serialize_activity_dto(
     image_list: bool = True,
     current_participants: int = 0,
     now: datetime | None = None,
+    tag_map=None,
 ) -> dict | None:
     """对齐 ActivityDTO：时间字段转毫秒时间戳，imageUrls 为数组（statistics 场景下为 null）。"""
     if a is None:
@@ -217,8 +215,7 @@ def serialize_activity_dto(
         "maxParticipants": a.max_participants,
         "currentParticipants": current_participants,
         "needAudit": a.need_audit,
-        "activityType": a.activity_type,
-        "activityLevel": a.activity_level,
+        "tags": (tag_map or {}).get(a.id, []),
         "status": derive_activity_status(a, now),
         "score": number(a.score),
         "auditStatus": a.audit_status,

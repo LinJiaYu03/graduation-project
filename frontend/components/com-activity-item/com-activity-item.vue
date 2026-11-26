@@ -10,7 +10,9 @@
 			<text class="time_end">{{ formatTime(activiyInfo.endTime, 'YYYY-MM-DD hh:mm') }}</text>
 		</view>
 		<view class="activity_title">{{ activiyInfo.name }}</view>
-		<view class="activity_category">{{ activiyInfo.activityType }}</view>
+		<view class="activity_tags">
+			<text v-for="tag in (activiyInfo.tags || [])" :key="tag.id" class="activity_tag_item">{{ tag.name }}</text>
+		</view>
 	</view>
 </template>
 
@@ -124,11 +126,21 @@
 			height: 72rpx;
 		}
 
-		.activity_category {
-			font-size: 22rpx;
-			color: $text-tertiary;
+		.activity_tags {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 8rpx;
 			padding-top: 12rpx;
 			border-top: 1rpx solid $border-light;
+
+			.activity_tag_item {
+				font-size: 20rpx;
+				color: $text-tertiary;
+				background: $bg-subtle;
+				padding: 4rpx 12rpx;
+				border-radius: $radius-pill;
+				line-height: 1.4;
+			}
 		}
 	}
 </style>

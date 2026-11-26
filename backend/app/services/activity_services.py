@@ -17,6 +17,7 @@ from app.core.response import page_result, success_response
 from app.models.activity import Activity, ActivityRegistration
 from app.models.club import Club
 from app.models.rbac import Role, UserRole
+from app.models.tag import ActivityTag
 from app.models.user import User
 from app.schemas.activity import (
     ActivityCommentRequest,
@@ -33,6 +34,7 @@ from app.schemas.activity import (
     serialize_registration,
     serialize_user_dto,
 )
+from app.services import tag_services
 from app.utils.time_util import dt_to_millis
 
 
@@ -183,7 +185,6 @@ def create_activity(
     activity = Activity()
     activity.name = request.name
     activity.description = request.description
-    activity.activity_type = request.activityType
     activity.location = request.location
     activity.club_id = request.clubId
     activity.notice = request.notice
@@ -204,10 +205,19 @@ def create_activity(
     activity.is_published = False
 
     db.add(activity)
+    db.flush()
+
+    tag_services.set_activity_tags(db, activity.id, request.tagIds or [])
+
     db.commit()
     db.refresh(activity)
+    tag_map = tag_services.load_activity_tags(db, [activity.id])
     return success_response(
-        data={"activity": serialize_activity(activity, current_participants=0)},
+        data={
+            "activity": serialize_activity(
+                activity, current_participants=0, tag_map=tag_map
+            )
+        },
         message="创建活动成功",
     )
 
@@ -234,8 +244,8 @@ def update_activity(
         activity.name = request.name
     if request.description is not None:
         activity.description = request.description
-    if request.activityType is not None:
-        activity.activity_type = request.activityType
+    if request.tagIds is not None:
+        tag_services.set_activity_tags(db, activity.id, request.tagIds)
     if request.location is not None:
         activity.location = request.location
     if request.notice is not None:
@@ -269,11 +279,13 @@ def update_activity(
 
     db.commit()
     db.refresh(activity)
+    tag_map = tag_services.load_activity_tags(db, [activity.id])
     return success_response(
         data={
             "activity": serialize_activity(
                 activity,
                 current_participants=approved_count(db, activity.id),
+                tag_map=tag_map,
             )
         },
         message="编辑活动成功，活动已重新进入审核状态",
@@ -294,6 +306,7 @@ def pending_activities(
     records = query.offset((current_page - 1) * page_size).limit(page_size).all()
     now = datetime.now()
     counts = approved_counts(db, [a.id for a in records])
+    tag_map = tag_services.load_activity_tags(db, [a.id for a in records])
     return success_response(
         data={
             "page": page_result(
@@ -305,6 +318,7 @@ def pending_activities(
                         a,
                         current_participants=counts.get(a.id, 0),
                         now=now,
+                        tag_map=tag_map,
                     )
                     for a in records
                 ],
@@ -431,16 +445,13 @@ def search_activities(db: Session, request: ActivitySearchRequest):
         )
     if has_text(request.status):
         query = apply_status_filter(query, request.status, now)
-    if has_text(request.category):
-        query = query.filter(Activity.activity_type == request.category)
-    if has_text(request.level):
-        query = query.filter(Activity.activity_level == request.level)
 
     query = query.order_by(Activity.create_time.desc())
 
     total = query.count()
     records = query.offset((current - 1) * size).limit(size).all()
     counts = approved_counts(db, [a.id for a in records])
+    tag_map = tag_services.load_activity_tags(db, [a.id for a in records])
     return success_response(
         data={
             "page": page_result(
@@ -452,6 +463,7 @@ def search_activities(db: Session, request: ActivitySearchRequest):
                         a,
                         current_participants=counts.get(a.id, 0),
                         now=now,
+                        tag_map=tag_map,
                     )
                     for a in records
                 ],
@@ -470,6 +482,9 @@ def hot_activities(db: Session):
     )
 
     counts = approved_counts(db, [a.id for a in activities])
+    tag_map = tag_services.load_activity_tags(
+        db, [a.id for a in activities]
+    )
     status_map = {a.id: derive_activity_status(a, now) for a in activities}
 
     hot = [
@@ -497,6 +512,7 @@ def hot_activities(db: Session):
                     a,
                     current_participants=counts.get(a.id, 0),
                     now=now,
+                    tag_map=tag_map,
                 )
                 for a in hot[:6]
             ]
@@ -519,6 +535,7 @@ def activities_by_club(db: Session, club_id, current_page: int, page_size: int):
     records = query.offset((current_page - 1) * page_size).limit(page_size).all()
     now = datetime.now()
     counts = approved_counts(db, [a.id for a in records])
+    tag_map = tag_services.load_activity_tags(db, [a.id for a in records])
     return success_response(
         data={
             "page": page_result(
@@ -530,6 +547,7 @@ def activities_by_club(db: Session, club_id, current_page: int, page_size: int):
                         a,
                         current_participants=counts.get(a.id, 0),
                         now=now,
+                        tag_map=tag_map,
                     )
                     for a in records
                 ],
@@ -546,6 +564,8 @@ def get_activity_detail(db: Session, activity_id):
 
     now = datetime.now()
     current_participants = approved_count(db, activity_id)
+    tag_map = tag_services.load_activity_tags(db, [activity_id])
+    tags = tag_map.get(activity_id, [])
 
     activity_map = {
         "id": activity.id,
@@ -561,8 +581,7 @@ def get_activity_detail(db: Session, activity_id):
         "maxParticipants": activity.max_participants,
         "currentParticipants": current_participants,
         "needAudit": activity.need_audit,
-        "activityType": activity.activity_type,
-        "activityLevel": activity.activity_level,
+        "tags": tags,
         "status": derive_activity_status(activity, now),
         "score": number(activity.score),
         "auditStatus": activity.audit_status,
@@ -858,12 +877,14 @@ def activity_statistics(db: Session, activity_id, current_user: User):
     if total > 0:
         success_rate = float(round_half_up(approved / total * 100, 2))
 
+    tag_map = tag_services.load_activity_tags(db, [activity_id])
     statistics = {
         "activityInfo": serialize_activity_dto(
             activity,
             image_list=False,
             current_participants=approved,
             now=now,
+            tag_map=tag_map,
         ),
         "statusStats": status_stats,
         "successRate": success_rate,
@@ -893,12 +914,14 @@ def checkin_statistics(db: Session, activity_id, current_user: User):
     if approved > 0:
         checkin_rate = float(round_half_up(checked_in / approved * 100, 2))
 
+    tag_map = tag_services.load_activity_tags(db, [activity_id])
     statistics = {
         "activityInfo": serialize_activity_dto(
             activity,
             image_list=False,
             current_participants=approved,
             now=now,
+            tag_map=tag_map,
         ),
         "checkedIn": checked_in,
         "notCheckedIn": not_checked_in,
@@ -960,12 +983,14 @@ def score_statistics(db: Session, activity_id, current_user: User):
     if total_approved > 0:
         score_rate = float(round_half_up(scored_count / total_approved * 100, 2))
 
+    tag_map = tag_services.load_activity_tags(db, [activity_id])
     statistics = {
         "activityInfo": serialize_activity_dto(
             activity,
             image_list=False,
             current_participants=total_approved,
             now=now,
+            tag_map=tag_map,
         ),
         "scoreDistribution": {
             "0.5-1.0": score_05_10,
@@ -1196,11 +1221,15 @@ def user_activities(
 
             participated_activities.sort(key=cmp_to_key(compare_participated))
 
+        participated_tag_map = tag_services.load_activity_tags(
+            db, [a.id for a in participated_activities]
+        )
         participated_dtos = [
             serialize_activity_dto(
                 a,
                 current_participants=participated_counts.get(a.id, 0),
                 now=now,
+                tag_map=participated_tag_map,
             )
             for a in participated_activities
         ]
@@ -1255,11 +1284,15 @@ def user_activities(
 
             managed_activities.sort(key=cmp_to_key(compare_managed))
 
+        managed_tag_map = tag_services.load_activity_tags(
+            db, [a.id for a in managed_activities]
+        )
         managed_dtos = [
             serialize_activity_dto(
                 a,
                 current_participants=managed_counts.get(a.id, 0),
                 now=now,
+                tag_map=managed_tag_map,
             )
             for a in managed_activities
         ]
@@ -1423,6 +1456,7 @@ def update_publish_status(
     activity.is_published = is_published
     db.commit()
     db.refresh(activity)
+    tag_map = tag_services.load_activity_tags(db, [activity.id])
 
     message = "活动上架成功" if is_published is True else "活动下架成功"
     return success_response(
@@ -1430,6 +1464,7 @@ def update_publish_status(
             "activity": serialize_activity(
                 activity,
                 current_participants=approved_count(db, activity.id),
+                tag_map=tag_map,
             )
         },
         message=message,
@@ -1452,6 +1487,9 @@ def delete_activity(db: Session, activity_id, current_user: User):
         message="无权限删除该活动",
     )
 
+    db.query(ActivityTag).filter(
+        ActivityTag.activity_id == activity_id,
+    ).delete(synchronize_session=False)
     db.delete(activity)
     db.commit()
     return success_response(message="删除成功")

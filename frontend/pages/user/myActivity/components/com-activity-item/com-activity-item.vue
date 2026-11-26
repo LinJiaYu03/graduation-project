@@ -6,7 +6,9 @@
 			</view>
 			<view class="activity_info_right">
 				<view class="title">{{ activeInfo.name }}</view>
-				<view class="type">{{ activeInfo.activityType }}</view>
+				<view class="tags">
+					<text v-for="tag in (activeInfo.tags || [])" :key="tag.id" class="tag_item">{{ tag.name }}</text>
+				</view>
 				<view class="timer">{{ formatTime(activeInfo.startTime,'YYYY.MM.DD hh:mm') }} 至
 					{{ formatTime(activeInfo.endTime,'YYYY.MM.DD hh:mm') }}
 				</view>
@@ -175,15 +177,21 @@
 					text-overflow: ellipsis;
 				}
 
-				.type {
-					display: inline-block;
-					padding: 6rpx 16rpx;
-					background: $brand-primary-soft;
-					color: $brand-primary-ink;
-					font-size: 22rpx;
-					border-radius: $radius-pill;
+				.tags {
+					display: flex;
+					flex-wrap: wrap;
+					gap: 8rpx;
 					margin-bottom: 16rpx;
-					font-weight: 500;
+
+					.tag_item {
+						display: inline-block;
+						padding: 4rpx 14rpx;
+						background: $brand-primary-soft;
+						color: $brand-primary-ink;
+						font-size: 22rpx;
+						border-radius: $radius-pill;
+						font-weight: 500;
+					}
 				}
 
 				.timer {

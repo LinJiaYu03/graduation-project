@@ -6,8 +6,6 @@
 
 		<view class="activity_filter_tag_list">
 			<com-filter-btn v-model:title="filterRes.status" text='状态' type="status"></com-filter-btn>
-			<com-filter-btn v-model:title="filterRes.category" text='分类' type="category"></com-filter-btn>
-			<com-filter-btn v-model:title="filterRes.level" text='等级' type="level"></com-filter-btn>
 		</view>
 
 		<view class="activity_list">
@@ -39,9 +37,7 @@
 	const searchValue = ref('')
 	const activityList = ref()
 	const filterRes = reactive({
-		status: '',
-		category: '',
-		level: ''
+		status: ''
 	})
 
 	function onSearch() {
@@ -50,8 +46,8 @@
 
 	async function getActivityList() {
 		let res = await apiGetActivityList({
-			...filterRes,
-			keyword: searchValue.value
+			keyword: searchValue.value,
+			status: filterRes.status
 		})
 		if (res.code == 200) {
 			activityList.value = res.data.page.records

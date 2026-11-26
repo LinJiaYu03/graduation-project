@@ -20,8 +20,6 @@ class Activity(Base):
     end_time = Column(DateTime)
     max_participants = Column(Integer)
     need_audit = Column(Boolean, default=False)
-    activity_type = Column(String(50))
-    activity_level = Column(String(50))
     audit_status = Column(Integer, default=0)
     audit_time = Column(DateTime)
     audit_user_id = Column(BigInteger)
