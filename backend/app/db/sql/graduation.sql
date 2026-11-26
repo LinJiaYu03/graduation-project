@@ -228,6 +228,28 @@ INSERT INTO `club_member` VALUES (1,1,8,1,'2025-12-14 18:10:19','2025-12-14 18:1
 UNLOCK TABLES;
 
 --
+-- Table structure for table `organization`
+--
+
+DROP TABLE IF EXISTS `organization`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `organization` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '组织ID',
+  `parent_id` bigint(20) NOT NULL DEFAULT '0' COMMENT '父级组织ID（0-顶级，即学校）',
+  `name` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '组织名称',
+  `level` tinyint(4) NOT NULL COMMENT '层级(1-学校,2-学院,3-班级)',
+  `sort` int(11) NOT NULL DEFAULT '0' COMMENT '排序',
+  `status` tinyint(4) NOT NULL DEFAULT '1' COMMENT '状态(0-停用,1-启用)',
+  `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`) USING BTREE,
+  UNIQUE KEY `uk_org_parent_name` (`parent_id`,`name`) USING BTREE COMMENT '同一父级下组织名称唯一',
+  KEY `idx_org_level_sort` (`level`,`sort`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC COMMENT='组织表（学校-学院-班级）';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
 -- Table structure for table `permission`
 --
 
@@ -423,6 +445,16 @@ INSERT IGNORE INTO `role_permission` (`role_id`,`permission_id`)
 SELECT r.id, p.id
 FROM `role` r
 JOIN `permission` p ON p.code = 'tag:manage'
+WHERE r.code = 'ADMIN';
+
+-- 组织架构管理权限
+INSERT IGNORE INTO `permission` (`code`,`name`,`resource`,`action`)
+VALUES ('organization:manage','管理组织架构','organization','manage');
+
+INSERT IGNORE INTO `role_permission` (`role_id`,`permission_id`)
+SELECT r.id, p.id
+FROM `role` r
+JOIN `permission` p ON p.code = 'organization:manage'
 WHERE r.code = 'ADMIN';
 
 -- 删除旧的分类、等级列（数据已回填到 activity_tag）

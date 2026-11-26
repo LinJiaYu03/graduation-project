@@ -3,6 +3,7 @@ from app.models.club import Club, ClubMember
 from app.models.activity import Activity, ActivityRegistration
 from app.models.rbac import Role, Permission, UserRole, RolePermission
 from app.models.tag import Tag, ActivityTag
+from app.models.organization import Organization
 
 __all__ = [
     "User",
@@ -16,4 +17,5 @@ __all__ = [
     "RolePermission",
     "Tag",
     "ActivityTag",
+    "Organization",
 ]
