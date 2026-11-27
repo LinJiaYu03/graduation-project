@@ -131,7 +131,7 @@
       }
 
       .el-sub-menu.is-active > .el-sub-menu__title {
-        color: var(--current-color, #409eff) !important;
+        color: var(--current-color, #FCB857) !important;
       }
 
       .el-menu-item:not(.is-active),
@@ -155,47 +155,52 @@
       }
     }
     
-    // theme-light 浅色主题
-    &.theme-light {
-      border-right: 1px solid #e8eaf0;
+    // theme-light 浅色主题（暗黑模式下保持深色侧边栏）
+    html:not(.dark) &.theme-light {
+      border-right: 1px solid vars.$border-base;
       box-shadow: none;
+      background-color: vars.$bg-card;
+
+      .scrollbar-wrapper .el-scrollbar__view {
+        padding: 8px 10px;
+      }
 
       .el-menu-item,
       .el-sub-menu__title {
-        color: rgba(0, 0, 0, 0.65);
+        color: vars.$menuLightText;
+        border-radius: 10px;
+        margin: 2px 0;
       }
 
       .el-menu-item.is-active {
-        color: var(--current-color, #409eff) !important;
-        position: relative;
+        color: vars.$menuLightActiveText !important;
+        background-color: vars.$brand-primary-soft !important;
+        font-weight: 600;
 
         &::before {
-          content: '';
-          position: absolute;
-          inset: 0;
-          background-color: var(--current-color-light, #ecf5ff);
-          pointer-events: none;
-          z-index: 1;
+          display: none;
         }
       }
 
       .el-sub-menu.is-active > .el-sub-menu__title {
-        color: var(--current-color, #409eff) !important;
+        color: vars.$menuLightActiveText !important;
+        font-weight: 600;
       }
 
       .el-menu-item:not(.is-active):hover,
       .submenu-title-noDropdown:hover,
       .el-sub-menu__title:hover {
-        background-color: #f5f7fa;
-        color: rgba(0, 0, 0, 0.85) !important;
+        background-color: vars.$bg-subtle;
+        color: vars.$text-primary !important;
       }
 
       .nest-menu .el-sub-menu > .el-sub-menu__title,
       .el-sub-menu .el-menu-item {
-        background-color: #fafafa;
+        min-width: 0 !important;
+        background-color: transparent;
 
         &:hover {
-          background-color: #f0f5ff;
+          background-color: vars.$bg-subtle;
         }
       }
     }
@@ -204,6 +209,10 @@
   .hideSidebar {
     .sidebar-container {
       width: 54px !important;
+    }
+
+    html:not(.dark) & .sidebar-container.theme-light .scrollbar-wrapper .el-scrollbar__view {
+      padding: 8px 2px;
     }
 
     .main-container {

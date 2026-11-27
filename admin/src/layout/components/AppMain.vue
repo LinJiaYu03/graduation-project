@@ -113,11 +113,23 @@ function addIframe() {
 }
 
 ::-webkit-scrollbar-track {
-  background-color: #f1f1f1;
+  background-color: #FAF7F2;
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: #c0c0c0;
+  background-color: #DCD3C6;
   border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #C9BDAC;
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background-color: #1d1e1f;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background-color: #3a3a3a;
 }
 </style>

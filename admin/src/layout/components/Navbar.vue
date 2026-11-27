@@ -167,7 +167,8 @@ async function toggleTheme(event) {
   overflow: hidden;
   position: relative;
   background: var(--navbar-bg);
-  box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
+  border-bottom: 1px solid var(--el-border-color-light);
+  box-shadow: none;
   display: flex;
   align-items: center;
   // padding: 0 8px;
@@ -183,9 +184,10 @@ async function toggleTheme(event) {
     align-items: center;
     flex-shrink: 0;
     margin-right: 8px;
+    border-radius: 10px;
 
     &:hover {
-      background: rgba(0, 0, 0, 0.025);
+      background: var(--el-fill-color-light);
     }
   }
 
@@ -223,15 +225,16 @@ async function toggleTheme(event) {
       padding: 0 8px;
       height: 100%;
       font-size: 18px;
-      color: #5a5e66;
+      color: var(--el-text-color-secondary);
       vertical-align: text-bottom;
+      border-radius: 10px;
 
       &.hover-effect {
         cursor: pointer;
         transition: background 0.3s;
 
         &:hover {
-          background: rgba(0, 0, 0, 0.025);
+          background: var(--el-fill-color-light);
         }
       }
 
@@ -264,6 +267,7 @@ async function toggleTheme(event) {
           height: 30px;
           margin-right: 8px;
           border-radius: 50%;
+          border: 2px solid var(--el-border-color-light);
         }
 
         .user-nickname{
@@ -271,7 +275,8 @@ async function toggleTheme(event) {
           left: 0px;
           bottom: 10px;
           font-size: 14px;
-          font-weight: bold;
+          font-weight: 600;
+          color: var(--el-text-color-primary);
         }
 
         i {

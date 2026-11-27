@@ -8,17 +8,44 @@ $tiffany: #4AB7BD;
 $yellow: #FEC171;
 $panGreen: #30B08F;
 
+// ============ 设计令牌：暖白杏橙（与 frontend/uni.scss 对齐） ============
+$brand-primary: #FCB857;
+$brand-primary-deep: #E9A23C;
+$brand-primary-ink: #8A5A12;
+$brand-primary-soft: #FFF4E1;
+$brand-primary-fade: #FFFBF4;
+
+// 背景
+$bg-page: #FAF8F4;
+$bg-card: #FFFFFF;
+$bg-subtle: #F7F3EC;
+$bg-hover: #F2EDE4;
+
+// 文字
+$text-primary: #2E2A24;
+$text-secondary: #6E675D;
+$text-tertiary: #A39B90;
+
+// 边框
+$border-base: #F1ECE4;
+$border-light: #F0EAE1;
+
+// 状态色
+$color-success: #5BBD8E;
+$color-danger: #E56B62;
+$color-info: #8FA8C8;
+
 // 默认主题变量
 $menuText: #bfcbd9;
-$menuActiveText: #409eff;
+$menuActiveText: #B8741C;
 $menuBg: #1a1f2e;
 $menuHover: #263445;
 
 // 浅色主题theme-light
-$menuLightBg: #ffffff;
-$menuLightHover: #f0f1f5;
-$menuLightText: #303133;
-$menuLightActiveText: #409EFF;
+$menuLightBg: #FFFFFF;
+$menuLightHover: #F7F3EC;
+$menuLightText: #4A443C;
+$menuLightActiveText: #8A5A12;
 
 // 基础变量
 $base-sidebar-width: 200px;
@@ -32,11 +59,11 @@ $base-sub-menu-background: #141824;
 $base-sub-menu-hover: rgba(255,255,255,.06);
 
 // 组件变量
-$--color-primary: #409EFF;
-$--color-success: #67C23A;
-$--color-warning: #E6A23C;
-$--color-danger: #F56C6C;
-$--color-info: #909399;
+$--color-primary: #E9A23C;
+$--color-success: #5BBD8E;
+$--color-warning: #E9A23C;
+$--color-danger: #E56B62;
+$--color-info: #8FA8C8;
 
 :export {
   menuText: $menuText;
@@ -68,21 +95,61 @@ $--color-info: #909399;
 // CSS变量定义
 :root {
   /* 亮色模式变量 */
-  --sidebar-bg: #{$menuBg};
-  --sidebar-text: #{$menuText};
-  --menu-hover: #{$menuHover};
+  --app-bg: #{$bg-page};
+  --sidebar-bg: #{$menuLightBg};
+  --sidebar-text: #{$menuLightText};
+  --menu-hover: #{$menuLightHover};
+  --menu-active-text: #{$menuLightActiveText};
   
   --navbar-bg: #ffffff;
-  --navbar-text: #303133;
+  --navbar-text: #{$text-primary};
+
+  /* 标签栏 */
+  --tags-bg: #ffffff;
+  --tags-item-bg: #{$bg-subtle};
+  --tags-item-border: #{$border-base};
+  --tags-item-text: #{$text-secondary};
+  --tags-item-hover: #{$bg-hover};
+  --tags-close-hover: #D8CBB8;
   
   /* splitpanes default-theme 变量 */
   --splitpanes-default-bg: #ffffff;
 
+  /* Element Plus 首屏回退（JS 计算主题色前避免蓝色闪烁） */
+  --el-color-primary: #{$brand-primary-deep};
+  --el-color-primary-light-3: #F0BE76;
+  --el-color-primary-light-5: #F4D09D;
+  --el-color-primary-light-7: #F8E3C4;
+  --el-color-primary-light-8: #FAECD8;
+  --el-color-primary-light-9: #FCF5EB;
+  --el-color-primary-dark-2: #BA8230;
+  --el-border-radius-base: 8px;
+  --el-border-radius-small: 6px;
+  --el-bg-color-page: #{$bg-page};
+  --el-text-color-primary: #{$text-primary};
+  --el-text-color-regular: #4A443C;
+  --el-text-color-secondary: #{$text-secondary};
+  --el-text-color-placeholder: #{$text-tertiary};
+  --el-border-color: #E8E1D6;
+  --el-border-color-light: #{$border-base};
+  --el-border-color-lighter: #F5F1EA;
+  --el-fill-color-light: #{$bg-subtle};
+  --el-fill-color-lighter: #FAF7F2;
+  --el-color-success: #{$color-success};
+  --el-color-warning: #{$brand-primary-deep};
+  --el-color-danger: #{$color-danger};
+  --el-color-error: #{$color-danger};
+  --el-color-info: #{$color-info};
+  --el-input-bg-color: #FAF7F2;
+  --el-input-border-color: #{$border-base};
+  --el-input-hover-border-color: #E3D8C6;
+  --el-input-focus-border-color: #{$brand-primary-deep};
 }
 
 // 暗黑模式变量
 html.dark {
   /* 默认通用 */
+  --app-bg: #141414;
   --el-bg-color: #141414;
   --el-bg-color-overlay: #1d1e1f;
   --el-text-color-primary: #ffffff;
@@ -99,7 +166,7 @@ html.dark {
   --sidebar-bg: #141414;
   --sidebar-text: #ffffff;
   --menu-hover: #2d2d2d;
-  --menu-active-text: #{$menuActiveText};
+  --menu-active-text: #FCB857;
 
   /* 顶部导航栏 */
   --navbar-bg: #141414;
@@ -155,6 +222,12 @@ html.dark {
       .el-menu-item,
       .el-sub-menu__title {
         color: var(--sidebar-text) !important;
+      }
+      .el-menu-item.is-active {
+        color: #FCB857 !important;
+      }
+      .el-sub-menu.is-active > .el-sub-menu__title {
+        color: #FCB857 !important;
       }
       .el-menu-item:not(.is-active):hover,
       .submenu-title-noDropdown:hover,

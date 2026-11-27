@@ -67,6 +67,7 @@ const getLogoTextColor = computed(() => {
   height: 50px;
   line-height: 50px;
   background: v-bind(getLogoBackground);
+  border-bottom: 1px solid var(--el-border-color-lighter);
   text-align: center;
   overflow: hidden;
 

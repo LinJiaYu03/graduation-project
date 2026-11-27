@@ -8,6 +8,8 @@
 body {
   height: 100%;
   margin: 0;
+  background-color: var(--app-bg);
+  color: var(--el-text-color-primary);
   -moz-osx-font-smoothing: grayscale;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -15,7 +17,21 @@ body {
 }
 
 label {
-  font-weight: 700;
+  font-weight: 500;
+}
+
+/* NProgress 品牌色（nprogress.css 后引入，需 !important） */
+#nprogress .bar {
+  background: #E9A23C !important;
+}
+
+#nprogress .peg {
+  box-shadow: 0 0 10px #E9A23C, 0 0 5px #E9A23C !important;
+}
+
+#nprogress .spinner-icon {
+  border-top-color: #E9A23C !important;
+  border-left-color: #E9A23C !important;
 }
 
 html {
@@ -122,7 +138,7 @@ aside {
 
 //main-container全局样式
 .app-container {
-  padding: 20px;
+  padding: 20px 24px;
 }
 
 .components-container {

@@ -92,5 +92,123 @@
 }
 
 .el-dropdown .el-dropdown-link{
-  color: var(--el-color-primary) !important;
+  color: #8A5A12 !important;
+}
+
+/* ============ 暖白杏橙：Element Plus 全局样式覆盖 ============ */
+html:not(.dark) {
+  /* 按钮：链接 / 文字 / 朴素按钮使用墨橙，保证白底可读性 */
+  .el-button--primary.is-link,
+  .el-button--primary.is-text {
+    color: #8A5A12;
+
+    &:hover {
+      color: #6F480E;
+    }
+  }
+
+  .el-button--primary.is-plain {
+    color: #8A5A12;
+    background-color: #FFFBF4;
+    border-color: #F0DDBE;
+
+    &:hover {
+      color: #6F480E;
+      background-color: #FFF4E1;
+      border-color: #E9C98F;
+    }
+  }
+
+  /* 表格 */
+  .el-table {
+    --el-table-header-bg-color: #F7F3EC;
+    --el-table-header-text-color: #6E675D;
+    --el-table-border-color: #F1ECE4;
+    --el-table-row-hover-bg-color: #FFFBF4;
+    --el-table-text-color: #4A443C;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  /* 面包屑 */
+  .el-breadcrumb__inner,
+  .el-breadcrumb__inner a {
+    color: #6E675D;
+  }
+
+  .el-breadcrumb__inner a:hover,
+  .el-breadcrumb__inner.is-link:hover {
+    color: #8A5A12;
+  }
+
+  /* 分页 */
+  .el-pagination.is-background .el-pager li {
+    border-radius: 8px;
+  }
+
+  /* 描述列表（仅带边框时使用浅底标签） */
+  .el-descriptions__table.is-bordered .el-descriptions__label {
+    background: #F7F3EC !important;
+    color: #6E675D;
+  }
+
+  /* 空状态 */
+  .el-empty__description p {
+    color: #A39B90;
+  }
+
+  /* 消息条 */
+  .el-message {
+    border-radius: 10px;
+    border-color: #F1ECE4;
+  }
+
+  /* 多行输入 */
+  .el-textarea__inner {
+    background-color: #FAF7F2;
+    border-radius: 8px;
+  }
+}
+
+/* 卡片 */
+.el-card {
+  border-radius: 14px;
+  border-color: #F1ECE4;
+  box-shadow: 0 6px 20px rgba(122, 94, 45, 0.06);
+}
+
+html.dark .el-card {
+  border-color: var(--el-border-color);
+  box-shadow: none;
+}
+
+/* 标签胶囊 */
+.el-tag {
+  border-radius: 999px;
+  padding: 0 10px;
+}
+
+/* 弹窗 / 抽屉 / 消息框 */
+.el-dialog {
+  border-radius: 16px;
+}
+
+.el-drawer.rtl {
+  border-radius: 16px 0 0 16px;
+}
+
+.el-message-box {
+  border-radius: 16px;
+}
+
+/* 下拉与弹层菜单 */
+.el-dropdown-menu,
+.el-menu--popup {
+  border-radius: 12px;
+  padding: 6px 0;
+}
+
+.el-dropdown-menu__item {
+  border-radius: 8px;
+  margin: 0 6px;
 }

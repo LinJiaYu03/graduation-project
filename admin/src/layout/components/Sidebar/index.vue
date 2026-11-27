@@ -91,7 +91,7 @@ const activeMenu = computed(() => {
       color: v-bind(getMenuTextColor);
       
       &.is-active {
-        color: var(--menu-active-text, #409eff);
+        color: var(--menu-active-text, #8A5A12);
         background-color: var(--menu-hover, rgba(0, 0, 0, 0.06)) !important;
       }
     }

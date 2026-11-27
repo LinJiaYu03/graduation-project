@@ -382,9 +382,9 @@ $tags-bar-height: 34px;
   overflow: hidden;
 
   $btn-width: 28px;
-  $btn-color: #71717a;
-  $btn-hover-bg: #f0f2f5;
-  $btn-hover-color: #303133;
+  $btn-color: #6E675D;
+  $btn-hover-bg: var(--el-fill-color-light);
+  $btn-hover-color: #2E2A24;
   $btn-disabled-color: #c0c4cc;
   $divider: 1px solid var(--tags-item-border, #d8dce5);
 
@@ -425,18 +425,23 @@ $tags-bar-height: 34px;
       align-items: center;
       position: relative;
       cursor: pointer;
-      height: 26px;
-      line-height: 26px;
-      border: 1px solid var(--tags-item-border, #d8dce5);
-      color: var(--tags-item-text, #495060);
-      background: var(--tags-item-bg, #fff);
-      padding: 0 8px;
+      height: 24px;
+      line-height: 24px;
+      border: 1px solid transparent;
+      color: var(--tags-item-text, #6E675D);
+      background: var(--tags-item-bg, #F7F3EC);
+      padding: 0 10px;
       font-size: 12px;
       margin-left: 5px;
-      border-radius: 3px;
+      border-radius: 999px;
       text-decoration: none;
       vertical-align: middle;
       padding-top: 2px !important;
+      transition: background 0.15s, color 0.15s;
+
+      &:hover {
+        background: var(--tags-item-hover, #F2EDE4);
+      }
 
       &:first-of-type { margin-left: 6px; }
       &:last-of-type  { margin-right: 15px; }
@@ -444,19 +449,15 @@ $tags-bar-height: 34px;
   }
 
   &:not(.tags-view-container--chrome) .tags-view-wrapper .tags-view-item.active {
-    background-color: #42b983;
+    background-color: var(--el-color-primary);
     color: #fff;
-    border-color: #42b983;
+    border-color: var(--el-color-primary);
+    font-weight: 500;
+    box-shadow: 0 2px 8px rgba(233, 162, 60, 0.28);
 
     &::before {
       content: '';
-      background: #fff;
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      position: relative;
-      margin-right: 5px;
+      display: none;
     }
   }
 
@@ -500,11 +501,11 @@ $tags-bar-height: 34px;
     position: fixed;
     list-style-type: none;
     padding: 5px 0;
-    border-radius: 4px;
+    border-radius: 12px;
     font-size: 12px;
     font-weight: 400;
     color: var(--tags-item-text, #333);
-    box-shadow: 2px 2px 3px 0 rgba(0, 0, 0, .3);
+    box-shadow: 0 6px 24px rgba(122, 94, 45, 0.16);
     border: 1px solid var(--el-border-color-light, #e4e7ed);
 
     li {
@@ -521,9 +522,9 @@ $tags-bar-height: 34px;
   &.tags-view-container--chrome {
     --chrome-strip-bg: #ffffff;
     --chrome-strip-border: var(--el-border-color-lighter, #e4e7ed);
-    --chrome-tab-active-bg: var(--el-color-primary-light-9);
+    --chrome-tab-active-bg: #FFF4E1;
     --chrome-tab-text: var(--el-text-color-regular, #606266);
-    --chrome-tab-text-active: var(--el-color-primary);
+    --chrome-tab-text-active: #8A5A12;
     --chrome-wing-r: 10px;
 
     overflow: visible;

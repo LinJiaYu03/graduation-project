@@ -149,31 +149,50 @@ getCookie()
   justify-content: center;
   align-items: center;
   height: 100%;
-  background-image: url("../assets/images/login-background.jpg");
-  background-size: cover;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(600px 400px at 12% 8%, rgba(252, 184, 87, 0.22), transparent 60%),
+    radial-gradient(500px 360px at 90% 92%, rgba(143, 168, 200, 0.14), transparent 62%),
+    #FAF8F4;
 }
 .title {
   margin: 0px auto 30px auto;
   text-align: center;
-  color: #707070;
+  color: #2E2A24;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 1px;
 }
 
 .login-form {
-  border-radius: 6px;
+  width: 420px;
+  max-width: calc(100vw - 40px);
+  padding: 40px 36px 24px;
+  border-radius: 20px;
   background: #ffffff;
-  width: 400px;
-  padding: 25px 25px 5px 25px;
+  border: 1px solid #F3E9DB;
+  box-shadow: 0 16px 48px rgba(122, 94, 45, 0.12);
   z-index: 1;
   .el-input {
-    height: 40px;
+    height: 44px;
     input {
-      height: 40px;
+      height: 44px;
     }
   }
   .input-icon {
     height: 39px;
     width: 14px;
     margin-left: 0px;
+    color: #A39B90;
+  }
+  :deep(.el-button--primary) {
+    height: 44px;
+    border-radius: 999px;
+    --el-button-bg-color: #E9A23C;
+    --el-button-border-color: #E9A23C;
+    --el-button-hover-bg-color: #D8902A;
+    --el-button-hover-border-color: #D8902A;
   }
 }
 .login-tip {
@@ -197,7 +216,7 @@ getCookie()
   bottom: 0;
   width: 100%;
   text-align: center;
-  color: #fff;
+  color: #A39B90;
   font-family: Arial;
   font-size: 12px;
   letter-spacing: 1px;
@@ -208,10 +227,19 @@ getCookie()
 }
 
 html.dark .login {
-  background-image: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url("../assets/images/login-background.jpg");
+  background:
+    radial-gradient(600px 400px at 12% 8%, rgba(233, 162, 60, 0.12), transparent 60%),
+    #141414;
   .login-form {
     background: var(--el-bg-color-overlay) !important;
+    border-color: var(--el-border-color);
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  }
+  .title {
+    color: var(--el-text-color-primary);
+  }
+  .el-login-footer {
+    color: var(--el-text-color-secondary);
   }
 }
 </style>
