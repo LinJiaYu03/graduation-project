@@ -5,7 +5,7 @@ from app.core.deps import get_current_user, require_permission
 from app.core.rbac import Perm
 from app.db.database import get_db
 from app.models.user import User
-from app.schemas.rbac import RolePermissionUpdateRequest
+from app.schemas.rbac import RolePermissionUpdateRequest, UserRoleAssignRequest
 from app.services import rbac_services
 
 rbac_router = APIRouter()
@@ -40,6 +40,16 @@ def update_role_permissions(
     current_user: User = Depends(require_permission(Perm.RBAC_MANAGE)),
 ):
     return rbac_services.update_role_permissions(db, roleId, request, current_user)
+
+
+@rbac_router.put("/users/{userId}/roles", summary="分配全局角色")
+def assign_user_roles(
+    userId: int,
+    request: UserRoleAssignRequest,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(require_permission(Perm.USER_ROLE_ASSIGN)),
+):
+    return rbac_services.assign_global_roles(db, userId, request, current_user)
 
 
 @rbac_router.get("/me", summary="当前用户角色与权限")

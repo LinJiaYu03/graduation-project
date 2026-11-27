@@ -1,7 +1,8 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
-from app.core.deps import get_current_user
+from app.core.deps import get_current_user, require_permission
+from app.core.rbac import Perm
 from app.db.database import get_db
 from app.core.response import ApiResponse
 from app.models.user import User
@@ -75,3 +76,26 @@ def update_password(
     current_user: User = Depends(get_current_user),
 ):
     return user_services.update_password(db, request, current_user)
+
+
+@user_router.get(
+    "",
+    dependencies=[Depends(require_permission(Perm.USER_VIEW))],
+    summary="用户分页列表",
+)
+def list_users(
+    keyword: str | None = None,
+    currentPage: int = 1,
+    pageSize: int = 10,
+    db: Session = Depends(get_db),
+):
+    return user_services.list_users(db, keyword, currentPage, pageSize)
+
+
+@user_router.delete(
+    "/{userId}",
+    dependencies=[Depends(require_permission(Perm.USER_DELETE))],
+    summary="删除用户",
+)
+def delete_user(userId: int, db: Session = Depends(get_db)):
+    return user_services.delete_user(db, userId)

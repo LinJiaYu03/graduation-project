@@ -3,6 +3,7 @@ from fastapi import APIRouter
 from .activity import activity_router
 from .activity_type import activity_type_router
 from .club import club_router
+from .dict import dict_router
 from .organization import organization_router
 from .rbac import rbac_router
 from .tag import tag_router
@@ -21,5 +22,6 @@ v1_router.include_router(
     organization_router, prefix="/organizations", tags=["组织架构"]
 )
 v1_router.include_router(rbac_router, prefix="/rbac", tags=["权限管理"])
+v1_router.include_router(dict_router, prefix="/dicts", tags=["字典管理"])
 
 __all__ = ["v1_router"]

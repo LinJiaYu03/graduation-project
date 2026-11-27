@@ -161,27 +161,18 @@ def update_password(
     return success_response(message="密码修改成功")
 
 
-def get_users_page(db: Session, page: int, page_size: int) -> dict:
-    total, records = UserRepository(db).paginate_users(page, page_size)
+def list_users(db: Session, keyword, page: int, page_size: int) -> dict:
+    repo = UserRepository(db)
+    if has_text(keyword):
+        total, records = repo.search(keyword, page, page_size)
+    else:
+        total, records = repo.paginate_users(page, page_size)
+    items = [
+        serialize_user(u, roles=get_user_roles(db, u.id))
+        for u in records
+    ]
     return success_response(
-        data={
-            "page": page_result(
-                total, page, page_size, [serialize_user(u) for u in records]
-            )
-        },
-        message="查询成功",
-    )
-
-
-def search_users(db: Session, keyword, page: int, page_size: int) -> dict:
-    keyword_value = keyword if has_text(keyword) else None
-    total, records = UserRepository(db).search(keyword_value, page, page_size)
-    return success_response(
-        data={
-            "page": page_result(
-                total, page, page_size, [serialize_user(u) for u in records]
-            )
-        },
+        data={"page": page_result(total, page, page_size, items)},
         message="查询成功",
     )
 
