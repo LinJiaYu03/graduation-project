@@ -95,7 +95,7 @@
   </div>
 </template>
 
-<script setup name="CampusUser">
+<script setup name="UserList">
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { listUsers, deleteUser, listRoles, assignUserRoles } from '@/api/campus/user'
 

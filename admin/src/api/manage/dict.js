@@ -8,13 +8,6 @@ export function listDictTypes(params) {
   })
 }
 
-export function listDictTypeOptions() {
-  return request({
-    url: '/dicts/types/options',
-    method: 'get'
-  })
-}
-
 export function createDictType(data) {
   return request({
     url: '/dicts/types',

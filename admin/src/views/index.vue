@@ -48,7 +48,7 @@ const userStore = useUserStore()
 
 const allMenus = [
   {
-    path: '/campus/user',
+    path: '/user/list',
     title: '用户管理',
     desc: '查看用户列表、分配全局角色、删除用户',
     icon: 'user',

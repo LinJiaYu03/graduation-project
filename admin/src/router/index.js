@@ -69,18 +69,29 @@ export const constantRoutes = [
 // 业务菜单路由，登录后按权限码过滤
 export const adminRoutes = [
   {
+    path: '/user',
+    component: Layout,
+    name: 'User',
+    redirect: '/user/list',
+    alwaysShow: true,
+    meta: { title: '用户管理', icon: 'user' },
+    children: [
+      {
+        path: 'list',
+        name: 'UserList',
+        component: () => import('@/views/campus/user/index.vue'),
+        meta: { title: '用户列表', icon: 'list', permissions: ['user:view'] }
+      }
+    ]
+  },
+  {
     path: '/campus',
     component: Layout,
     name: 'Campus',
-    redirect: '/campus/user',
+    redirect: '/campus/club',
+    alwaysShow: true,
     meta: { title: '校园管理', icon: 'education' },
     children: [
-      {
-        path: 'user',
-        name: 'CampusUser',
-        component: () => import('@/views/campus/user/index.vue'),
-        meta: { title: '用户管理', icon: 'user', permissions: ['user:view'] }
-      },
       {
         path: 'club',
         name: 'CampusClub',
@@ -94,6 +105,7 @@ export const adminRoutes = [
     component: Layout,
     name: 'Manage',
     redirect: '/manage/dict',
+    alwaysShow: true,
     meta: { title: '系统管理', icon: 'system' },
     children: [
       {

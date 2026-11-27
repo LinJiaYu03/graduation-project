@@ -47,8 +47,3 @@ export function logout() {
     data: { refreshToken }
   })
 }
-
-// 当前后端未启用验证码
-export function getCodeImg() {
-  return Promise.resolve({ captchaEnabled: false })
-}
